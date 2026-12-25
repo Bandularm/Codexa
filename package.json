@@ -12,7 +12,8 @@
     "test:content": "python3 scripts/test-content.py",
     "preview": "node scripts/build-preview.mjs",
     "predev": "node scripts/copy-python.mjs",
-    "prebuild": "node scripts/copy-python.mjs"
+    "prebuild": "node scripts/copy-python.mjs",
+    "pages": "node scripts/build-preview.mjs --pages"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",

@@ -1,4 +1,5 @@
-// Builds dist/index.html: the whole app in one file, with no server and no accounts.
+// Builds the whole app as one file, with no server and no accounts.
+// npm run preview writes dist/index.html. npm run pages writes index.html at the repo root, which GitHub Pages serves.
 import { build } from "esbuild";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -29,12 +30,14 @@ const r = await build({
   } }],
 });
 const css = r.outputFiles.find((f) => f.path.endsWith(".css")).text, js = r.outputFiles.find((f) => f.path.endsWith(".js")).text;
+const pages = process.argv.includes("--pages");
+const file = pages ? "index.html" : "dist/index.html";
 mkdirSync("dist", { recursive: true });
-writeFileSync("dist/index.html", `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>CODEXA preview</title>
+writeFileSync(file, `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>${pages ? "CODEXA: learn to code by writing code" : "CODEXA preview"}</title>${pages ? '<link rel="icon" href="src/app/icon.svg"><meta name="description" content="Free, practical programming courses in Python, HTML, CSS and JavaScript, with a code playground and challenges that check your answers.">' : ""}
 <meta name="claude:search" content="Working preview of CODEXA, an online programming school. Visitors take short lessons in Python, HTML, CSS and JavaScript, run code in the page, get answers checked, solve coding challenges and follow progress on a dashboard. Dark navy design with electric blue and violet accents and a folded ribbon C logo. Also: learn to code site, code playground, coding course platform.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head>
 <body><div id="root"><main style="padding:12vh 24px"><h1>Learn to code by writing code</h1><p>Loading CODEXA…</p></main></div>
 <script>${js.replaceAll("</script", "<\\/script").replaceAll("<!--", "<\\!--")}</script></body></html>`);
-console.log("dist/index.html", (readFileSync("dist/index.html").length / 1e6).toFixed(2), "MB");
+console.log(file, (readFileSync(file).length / 1e6).toFixed(2), "MB");
 }

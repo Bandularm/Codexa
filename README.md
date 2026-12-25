@@ -22,7 +22,13 @@ Open http://localhost:3000. With no settings, CODEXA runs without accounts and k
 
 To make yourself an administrator: `update user_roles set role = 'admin' where user_id = '<your id>';`
 
-## Put it online
+## Live on GitHub Pages
+
+https://bandularm.github.io/Codexa/ serves `index.html` from `main`. It is the whole app in one file, with progress kept in the browser. After changing the code, run `npm run pages` and push.
+
+GitHub Pages has no server, so email accounts, the AI tutor and payments need a host such as Vercel.
+
+## Put the full version online
 
 Import the repository in Vercel, add the same two variables, and deploy.
 
