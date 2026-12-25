@@ -5,7 +5,7 @@ import { courses, getCourse, lessonsOf, minutesOf, totalLessons, challenges } fr
 import { useStore } from "../lib/store";
 import { Editor } from "../components/Editor";
 import { Preview, Workbench, langName } from "../components/Run";
-import { Arrow } from "../components/Icons";
+import { Arrow, Waves } from "../components/Icons";
 import { PlanCards } from "./Pricing";
 
 const flower = `// Change a number. Watch the flower.
@@ -18,9 +18,9 @@ for (let r = rings; r > 0; r--) {
   }
 }`;
 /** Gives the hero program its draw(turn, ring) helper and a canvas to draw on. */
-const stage = (code: string) => `<!doctype html><style>html,body{margin:0;height:100%;background:#0b1a1d;overflow:hidden}svg{width:100%;height:100%;display:block}</style>
+const stage = (code: string) => `<!doctype html><style>html,body{margin:0;height:100%;overflow:hidden}svg{width:100%;height:100%;display:block}</style>
 <svg id="s" viewBox="-210 -210 420 420" role="img" aria-label="A flower drawn by the program"></svg>
-<script>{const s=document.getElementById("s"),c=["#f2cf9b","#ff7a59","#c94a35","#2f7f86","#1c4d55"];let n=0;self.draw=(turn,ring)=>{if(++n>900)return;const l=Math.min(ring,8)*38+8,w=l*.24,e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d","M0 0C"+w+" "+-l*.35+" "+w+" "+-l*.75+" 0 "+-l+"C"+-w+" "+-l*.75+" "+-w+" "+-l*.35+" 0 0Z");e.setAttribute("transform","rotate("+(turn+(ring%2?0:15))+")");e.setAttribute("fill",c[(ring-1)%5]);e.setAttribute("stroke","#0b1a1d");e.setAttribute("stroke-width","2");s.append(e)}}<\/script>
+<script>{const s=document.getElementById("s"),c=["#8fe0ff","#19b4ff","#0a6cff","#4a2ce6","#8a2be8"];let n=0;self.draw=(turn,ring)=>{if(++n>900)return;const l=Math.min(ring,8)*38+8,w=l*.24,e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d","M0 0C"+w+" "+-l*.35+" "+w+" "+-l*.75+" 0 "+-l+"C"+-w+" "+-l*.75+" "+-w+" "+-l*.35+" 0 0Z");e.setAttribute("transform","rotate("+(turn+(ring%2?0:15))+")");e.setAttribute("fill",c[(ring-1)%5]);e.setAttribute("stroke","#05061c");e.setAttribute("stroke-width","2");s.append(e)}}<\/script>
 <script>${code.replaceAll("</script", "<\\/script")}<\/script>`;
 
 const tryIt = getCourse("javascript")!.modules[0].lessons[2];
@@ -44,7 +44,7 @@ export function Home() {
   const start = profile ? "/dashboard" : "/signup";
   return (
     <>
-      <section className="hero">
+      <div className="stagewrap"><Waves side="a" /><Waves side="b" /><section className="hero">
         <div className="say">
           <h1>Learn to code by writing code</h1>
           <p>CODEXA takes you from your first line to your first app. Read a little, write it yourself, and find out straight away whether it works.</p>
@@ -52,9 +52,9 @@ export function Home() {
         </div>
         <div className="art"><Preview code={stage(shown)} lang="html" title="Flower drawn by the code beside it" /></div>
         <div className="live"><Editor value={code} lang="javascript" onChange={setCode} label="Flower program, editable" /></div>
-      </section>
+      </section></div>
 
-      <section className="band sand">
+      <section className="band try">
         <div className="split">
           <div>
             <h2>Every lesson asks you to do something</h2>
@@ -103,7 +103,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="band coral">
+      <section className="band finale">
         <h2>Your first program takes six minutes</h2>
         <Link className="btn dark" href="/learn/python/print">Open lesson one <Arrow /></Link>
       </section>

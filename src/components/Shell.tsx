@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { StoreProvider, useStore } from "../lib/store";
-import { Close, Mark, Menu } from "./Icons";
+import { Close, Mark, Menu, Wordmark } from "./Icons";
 
 const links = [["/courses", "Courses"], ["/playground", "Playground"], ["/challenges", "Challenges"], ["/pricing", "Pricing"]] as const;
 
@@ -16,7 +16,7 @@ function Header() {
   return (
     <header className="top">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
-      <Link href="/" className="brand"><Mark /> CODEXA</Link>
+      <Link href="/" className="brand"><Mark /> <Wordmark /></Link>
       <button className="burger" aria-expanded={open} aria-controls="nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <Close /> : <Menu />}</button>
       <nav id="nav" className={open ? "open" : ""} aria-label="Main">
         {links.map(([h, t]) => <Link key={h} href={h} aria-current={here(h)}>{t}</Link>)}
@@ -39,7 +39,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="foot">
-        <div><Link href="/" className="brand"><Mark size={22} /> CODEXA</Link><p>Learn. Build. Innovate.</p><p>Made in Sri Lanka, for anyone who wants to code.</p></div>
+        <div><Link href="/" className="brand"><Mark size={56} /> <Wordmark width={170} /></Link><p className="tag">The future is built by you.</p><p>Made in Sri Lanka, for anyone who wants to code.</p></div>
         <nav aria-label="Footer">{links.map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}<Link href="/dashboard">Dashboard</Link></nav>
       </footer>
       <Problem />

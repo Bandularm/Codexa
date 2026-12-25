@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="CODEXA. The future is built by you.">
+  <defs>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="760" y1="260" x2="402" y2="500"><stop offset="0" stop-color="#5fd4ff"/><stop offset=".4" stop-color="#14b8ff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
+    <linearGradient id="tip1" gradientUnits="userSpaceOnUse" x1="670" y1="370" x2="860" y2="390"><stop offset="0" stop-color="#2a10cf"/><stop offset="1" stop-color="#b23bff"/></linearGradient>
+    <linearGradient id="in" gradientUnits="userSpaceOnUse" x1="470" y1="460" x2="536" y2="580"><stop offset="0" stop-color="#0a3fdc"/><stop offset="1" stop-color="#12b4ff"/></linearGradient>
+    <linearGradient id="low" gradientUnits="userSpaceOnUse" x1="410" y1="540" x2="740" y2="740"><stop offset="0" stop-color="#0a84ff"/><stop offset=".55" stop-color="#0c3cf0"/><stop offset="1" stop-color="#6a26ea"/></linearGradient>
+    <linearGradient id="tip2" gradientUnits="userSpaceOnUse" x1="670" y1="650" x2="870" y2="630"><stop offset="0" stop-color="#1d3df0"/><stop offset="1" stop-color="#a43af5"/></linearGradient>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#04051c"/><stop offset="1" stop-color="#030314"/></radialGradient>
+    <linearGradient id="w1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8a2be8"/><stop offset=".6" stop-color="#0b6cff"/><stop offset="1" stop-color="#19c2ff"/></linearGradient>
+    <linearGradient id="w2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a2a9c"/><stop offset=".6" stop-color="#0b7bff"/><stop offset="1" stop-color="#19c2ff"/></linearGradient>
+    <linearGradient id="f1" x1=".25" y1=".1" x2=".75" y2=".75"><stop offset="0" stop-color="#0c0638"/><stop offset=".55" stop-color="#140f78"/><stop offset="1" stop-color="#0b5cf0"/></linearGradient>
+    <linearGradient id="f2" x1="1" y1="1" x2=".4" y2=".3"><stop offset="0" stop-color="#050a3a"/><stop offset=".5" stop-color="#08208c"/><stop offset="1" stop-color="#0b6cff"/></linearGradient>
+    <linearGradient id="text" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#dbe4ff"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1254" height="1254" fill="url(#bg)"/>
+  <!-- corner waves -->
+  <path fill="#0b3fb8" fill-opacity=".3" d="M0 0H562Q470 130 290 148Q160 170 90 310 40 400 0 446Z"/>
+  <path fill="url(#f1)" d="M0 0H465Q390 110 270 148 90 185 0 266Z"/>
+  <path fill="none" stroke="url(#w1)" stroke-width="26" stroke-opacity=".75" filter="url(#glow)" d="M465 0Q390 110 270 148 90 185 0 266"/>
+  <path fill="none" stroke="url(#w1)" stroke-width="4" d="M465 0Q390 110 270 148 90 185 0 266"/>
+  <path fill="#0b3fb8" fill-opacity=".3" d="M1254 940Q1190 1090 1040 1108 760 1110 590 1254H1254Z"/>
+  <path fill="url(#f2)" d="M1254 940Q1200 1070 1080 1118 890 1165 797 1254H1254Z"/>
+  <path fill="none" stroke="url(#w2)" stroke-width="26" stroke-opacity=".75" filter="url(#glow)" d="M1254 940Q1200 1070 1080 1118 890 1165 797 1254"/>
+  <path fill="none" stroke="url(#w2)" stroke-width="4" d="M1254 940Q1200 1070 1080 1118 890 1165 797 1254"/>
+  <!-- symbol, with a soft glow behind it -->
+  <path fill="none" stroke="#0a7bff" stroke-width="16" stroke-opacity=".6" filter="url(#glow)" d="M700 246Q670 230 640 246L430 364Q402 380 402 412V596Q402 626 430 642L628 756"/>
+  <g id="mark">
+    <path fill="url(#in)" d="M438 494 536 436V582Q452 540 438 494Z"/>
+    <path fill="url(#tip1)" d="M822 322 888 367 768 440Q758 446 748 440L642 377 708 338Q762 302 822 322Z"/>
+    <path fill="url(#tip2)" d="M642 640 755 575Q765 568 775 575L888 640 800 692Q750 706 700 675Z"/>
+    <path fill="url(#top)" d="M402 412Q402 380 430 364L640 246Q670 230 700 246L822 322Q762 302 708 338L440 492Q404 514 402 552Z"/>
+    <path fill="url(#low)" d="M402 552Q404 514 440 492Q450 540 538 582L700 675Q750 706 800 692L690 756Q660 773 628 756L430 642Q402 626 402 596Z"/>
+    <path fill="none" stroke="#5cc4ff" stroke-width="2" stroke-opacity=".8" d="M538 582 700 675Q750 706 800 692"/>
+  </g>
+  <path id="code" fill="#fff" d="M639 472 590 503V521L639 555V532L612 512 639 494ZM688 458H705L669 571H652ZM715 472 764 503V521L715 555V532L741 512 715 494Z"/>
+  <!-- CODEXA wordmark, drawn as shapes so it needs no font -->
+  <path fill="url(#text)" fill-rule="evenodd" d="M295 797 280 828H213Q179 828 179 863T213 898H295L279 929H213Q147 929 147 863T213 797Z
+    M369 797H402Q468 797 468 863T402 929H369Q303 929 303 863T369 797ZM369 828Q335 828 335 863T369 898H402Q436 898 436 863T402 828Z
+    M490 797H568Q632 797 632 863T568 929H490ZM522 828V898H566Q600 898 600 863T566 828Z
+    M653 797H774V826H685V849H771V874H685V899H776V929H653Z
+    M793 797H834L867 837 900 797H940L888 861 943 929H902L867 886 833 929H792L846 861Z
+    M945 929 1000 815Q1010 796 1027 796T1054 815L1110 929H1075L1027 832 980 929Z"/>
+  <path fill="#0a84ff" d="M1018 890H1037L1055 928H998Z"/>
+  <!-- tagline -->
+  <path fill="#2aa8f5" d="M128 989 221 986Q224 986 224 988.500T221 991ZM1124 989 1035 986Q1032 986 1032 988.500T1035 991Z"/>
+  <text x="257" y="998" fill="#fff" font-family="Montserrat, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="33" font-weight="600" textLength="745">THE FUTURE IS BUILT BY YOU.</text>
+</svg>
